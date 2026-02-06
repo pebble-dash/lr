@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Subscription — LitReflect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <style>
+        .manage-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .manage-content {
+            flex: 1;
+            padding: calc(var(--space-4xl) + 60px) var(--container-padding) var(--space-4xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .manage-card {
+            max-width: 450px;
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: var(--space-2xl);
+            text-align: center;
+        }
+        
+        .manage-card h1 {
+            font-size: 1.75rem;
+            margin-bottom: var(--space-md);
+        }
+        
+        .manage-card p {
+            color: var(--color-brown-light);
+            margin-bottom: var(--space-xl);
+            line-height: 1.6;
+        }
+        
+        .portal-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+            color: white;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .portal-button:hover {
+            color: white;
+            opacity: 0.95;
+        }
+        
+        .manage-note {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--color-brown-light);
+        }
+        
+        .manage-note a {
+            color: var(--color-gold-dark);
+        }
+    </style>
+</head>
+<body class="manage-page">
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="nav-logo-icon">✦</span>
+                <span class="nav-logo-text">LitReflect</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="manage-content">
+        <div class="manage-card">
+            <h1>Manage Subscription</h1>
+            <p>View invoices, update payment info, or cancel your subscription.</p>
+            
+            <!-- Replace with your Lemon Squeezy store subdomain -->
+            <a href="https://litreflect.lemonsqueezy.com/billing" class="portal-button" target="_blank">
+                Open Billing Portal →
+            </a>
+            
+            <p class="manage-note">
+                You'll enter the email you used to subscribe.<br>
+                If you cancel, you keep Pro until your billing period ends.
+            </p>
+            
+            <p class="manage-note" style="margin-top: var(--space-lg);">
+                Need help? <a href="mailto:molassespebble@gmail.com">Contact us</a>
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">✦ LitReflect</span>
+            </div>
+            <div class="footer-links">
+                <a href="/privacy">Privacy</a>
+                <a href="/terms">Terms</a>
+                <a href="mailto:molassespebble@gmail.com">Contact</a>
+            </div>
+            <p class="footer-copyright">© 2026 LitReflect</p>
+        </div>
+    </footer>
+</body>
+</html>

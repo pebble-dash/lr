@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade to Pro — LitReflect</title>
+    <meta name="description" content="Upgrade to LitReflect Pro for 50 queries per day.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <style>
+        .upgrade-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .upgrade-hero {
+            padding: calc(var(--space-4xl) + 60px) var(--container-padding) var(--space-2xl);
+            text-align: center;
+            background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-cream-dark) 100%);
+        }
+        
+        .upgrade-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-md);
+        }
+        
+        .upgrade-hero p {
+            color: var(--color-brown-light);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .upgrade-content {
+            flex: 1;
+            padding: var(--space-2xl) var(--container-padding);
+            background: var(--color-cream-dark);
+        }
+        
+        .upgrade-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-2xl);
+            align-items: start;
+        }
+        
+        .upgrade-benefits {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: var(--space-xl);
+        }
+        
+        .upgrade-benefits h2 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .upgrade-benefits h2 span {
+            color: var(--color-gold);
+        }
+        
+        .benefit-list {
+            list-style: none;
+        }
+        
+        .benefit-list li {
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+        }
+        
+        .benefit-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .benefit-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--color-bg-subtle);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-gold);
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+        
+        .benefit-text strong {
+            display: block;
+            margin-bottom: 2px;
+        }
+        
+        .benefit-text span {
+            font-size: 0.9rem;
+            color: var(--color-brown-light);
+        }
+        
+        .checkout-card {
+            background: white;
+            border: 2px solid var(--color-gold);
+            border-radius: 16px;
+            padding: var(--space-xl);
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(184, 134, 11, 0.15);
+        }
+        
+        .checkout-price {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--color-brown);
+        }
+        
+        .checkout-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--color-brown-light);
+        }
+        
+        .checkout-desc {
+            color: var(--color-brown-light);
+            margin: var(--space-md) 0 var(--space-xl);
+        }
+        
+        .checkout-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+            color: white;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        
+        .checkout-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(184, 134, 11, 0.4);
+            color: white;
+        }
+        
+        .checkout-secure {
+            margin-top: var(--space-lg);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            color: var(--color-brown-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+        }
+        
+        .checkout-secure svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        .after-purchase {
+            margin-top: var(--space-xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--color-border);
+            text-align: left;
+        }
+        
+        .after-purchase h3 {
+            font-size: 0.9rem;
+            margin-bottom: var(--space-md);
+            color: var(--color-brown-light);
+        }
+        
+        .after-purchase ol {
+            font-size: 0.9rem;
+            color: var(--color-brown);
+            padding-left: var(--space-lg);
+        }
+        
+        .after-purchase li {
+            margin-bottom: var(--space-sm);
+        }
+        
+        @media (max-width: 768px) {
+            .upgrade-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .upgrade-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="upgrade-page">
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="nav-logo-icon">✦</span>
+                <span class="nav-logo-text">LitReflect</span>
+            </a>
+            <div class="nav-links">
+                <a href="/#how-it-works">How It Works</a>
+                <a href="/#pricing">Pricing</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="upgrade-hero">
+        <h1>Upgrade to Pro</h1>
+        <p>Unlock 50 queries per day and take your writing to the next level.</p>
+    </section>
+
+    <section class="upgrade-content">
+        <div class="upgrade-container">
+            <div class="upgrade-benefits">
+                <h2><span>✦</span> What you get with Pro</h2>
+                <ul class="benefit-list">
+                    <li>
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>50 queries per day</strong>
+                            <span>10x more than the free tier — enough for serious writing sessions</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>AI-powered craft analysis</strong>
+                            <span>Personalized suggestions based on your specific passage</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>Literary passage matching</strong>
+                            <span>See how the masters handled similar moments</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>Works across all devices</strong>
+                            <span>Sign in with your email on any computer</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>Cancel anytime</strong>
+                            <span>No contracts, no hassle</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="checkout-card">
+                <div class="checkout-price">$12 <span>/ month</span></div>
+                <p class="checkout-desc">Billed monthly. Cancel anytime.</p>
+                
+                <!-- 
+                    IMPORTANT: Replace this URL with your actual Lemon Squeezy checkout URL!
+                    Get it from: Lemon Squeezy Dashboard → Products → LitReflect Pro → Share → Checkout URL
+                -->
+                <a href="CHECKOUT_URL_HERE" class="checkout-button">
+                    Subscribe Now
+                </a>
+                
+                <div class="checkout-secure">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    Secure checkout powered by Lemon Squeezy
+                </div>
+                
+                <div class="after-purchase">
+                    <h3>After you subscribe:</h3>
+                    <ol>
+                        <li>Open the LitReflect extension</li>
+                        <li>Enter your email to verify</li>
+                        <li>You're all set!</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">✦ LitReflect</span>
+            </div>
+            <div class="footer-links">
+                <a href="/privacy">Privacy</a>
+                <a href="/terms">Terms</a>
+                <a href="mailto:molassespebble@gmail.com">Contact</a>
+            </div>
+            <p class="footer-copyright">© 2026 LitReflect. </p>
+        </div>
+    </footer>
+</body>
+</html>
